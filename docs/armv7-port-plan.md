@@ -1,12 +1,12 @@
-# RedoxFS ARMv7 support plan
+# RedoxFS ARMv7 integration plan
 
-**Status:** planning only. No ARMv7 build or runtime support is claimed by this document.
+**Status:** integration planning. The maintained RedoxFS 0.9.1 codebase already compiles for ARMv7; this document does not propose a new filesystem port or claim that the complete Redox userspace/runtime integration is finished.
 
 **Planning baseline:** 2026-12-12. Reviewed source baseline: RedoxFS 0.9.1.
 
 ## Objective
 
-Make the maintained RedoxFS line usable on ARMv7-A/AArch32 as part of the Rdux ARMv7 operating-system port. This includes more than compiling the core library: the bootloader-facing core, Redox userspace mount process, disk backends, command-line tools, dependencies, and persistent filesystem behavior must all work on the target.
+Integrate the existing RedoxFS 0.9.1 ARMv7 build into the Rdux ARMv7 operating-system stack. The remaining work is not to make the filesystem compile for ARMv7, but to validate the bootloader-facing API, Redox userspace mount process, disk backend, command-line tools, dependencies, and persistent filesystem behavior on the target.
 
 Do not rewrite the filesystem or its on-disk structures merely to add ARMv7. Prefer the existing generic filesystem core and disk abstraction, with target-specific work isolated to adapters and dependencies.
 
@@ -49,7 +49,7 @@ Audit dependencies that are currently unconditional but may be host/tool-only fo
 
 ## Async disk API and adapter requirements
 
-The 0.9.1 `Disk` trait is async and uses `trait-variant` to generate a `Send`-capable variant.
+The existing 0.9.1 `Disk` trait is async and uses `trait-variant` to generate a `Send`-capable variant. This API may require an integration change in the bootloader, but it does not imply a RedoxFS version upgrade.
 
 The ARMv7 integration must:
 
@@ -73,18 +73,18 @@ The crate version (0.9.1) is separate from the on-disk filesystem format constan
 
 ## Suggested implementation sequence
 
-1. Pin a reviewed source revision and document the toolchain/target.
-2. Build the no_std library for the bare-metal ARMv7 target.
-3. Add focused tests for disk-unit conversions, unaligned/partial I/O, and error propagation.
-4. Build the Redox userspace library and each required tool for the ARMv7 Redox target.
+1. Pin the existing 0.9.1 source revision and document the toolchain/target used for the already-working ARMv7 compilation.
+2. Preserve a reproducible no_std ARMv7 build as a regression check; do not treat it as an uncompleted port.
+3. Add or run focused integration tests for disk-unit conversions, unaligned/partial I/O, and error propagation where the bootloader adapter needs them.
+4. Build the Redox userspace mount process and each required tool for the ARMv7 Redox target, recording any missing target dependency separately from core-library compilation.
 5. Validate the mount process against a kernel-provided storage scheme.
 6. Exercise filesystem creation, open, read, write, unmount, remount, and reboot on QEMU.
 7. Repeat on the physical ARMv7 board when its storage driver and userspace are ready.
-8. Publish release notes, update the crate version only when justified, and record the exact supported targets and known limitations.
+8. Record the exact supported integration targets and known limitations. Do not bump the crate version for ARMv7 support alone; publish a new version only for an actual code change or fix that independently justifies a release.
 
 ## Acceptance criteria
 
-Do not label RedoxFS ARMv7-supported until both the bootloader-facing core and Redox userspace/tooling are validated.
+Distinguish the existing ARMv7 compilation capability from full-system integration. The core already compiles for ARMv7; do not describe that work as a pending filesystem port. Claim complete Redox ARMv7 integration only after the bootloader-facing API and Redox userspace/tooling are validated.
 
 Required evidence includes target triple/toolchain, dependency lockfile, no_std build logs, userspace build logs, disk-adapter tests, filesystem image tests, QEMU serial/runtime evidence, and physical-board results where claimed.
 
