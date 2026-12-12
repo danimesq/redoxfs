@@ -14,7 +14,7 @@ Do not rewrite the filesystem or its on-disk structures merely to add ARMv7. Pre
 
 The current ARMv7 bootloader bring-up uses RedoxFS 0.8 and aims to reach the real kernel entry (`startup::kmain`). This plan does not require changes to this repository for that milestone.
 
-Only investigate or modify the current filesystem source if a reproducible defect or target limitation in RedoxFS 0.8 is isolated. The planned 0.9+ ARMv7 work belongs after the current boot milestone and the broader ARMv7 system bring-up have established the interfaces it needs.
+Only investigate or modify the current filesystem source if a reproducible defect or target limitation in RedoxFS 0.8 is isolated. The planned RedoxFS 0.9.1 async-API integration belongs after the current boot milestone and the broader ARMv7 system bring-up have established the interfaces it needs.
 
 ## Separate the two ARMv7 environments
 
