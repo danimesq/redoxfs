@@ -6,7 +6,7 @@
 
 ## 🌈 Repository and scope
 
-RedoxFS is the Redox OS filesystem implementation. Its README describes it as the default Redox filesystem, inspired by ZFS and adapted to a microkernel architecture. It advertises Linux/FUSE compatibility, copy-on-write, data/metadata checksums, transparent encryption and Unix file attributes. Those are project claims; this review did not independently benchmark or revalidate every advertised feature.
+RedoxFS is the Redox OS filesystem implementation. Its README describes it as the default Redox filesystem, inspired by ZFS and adapted to a microkernel architecture. It advertises Linux/FUSE compatibility, copy-on-write, data/metadata checksums, transparent encryption and Unix file attributes. Those are project claims; this review did not independently benchmark or revalidate every advertised feature. The maintained 0.9.1 codebase already compiles for ARMv7; the remaining ARMv7 work discussed here concerns integration with the bootloader and Redox userspace, not adding architecture support to the filesystem crate.
 
 This review inspected the source at the revision above. No build or test command was run.
 
@@ -77,7 +77,7 @@ CI configuration and test scripts were inspected, not executed.
 
 ## 🌈 Conclusion
 
-RedoxFS is an existing filesystem with a Redox-specific scheme adapter and a generic async block-device abstraction. Integrate it after the ARMv7 kernel exposes a stable storage scheme; do not rewrite the filesystem as part of the ARMv7 port.
+RedoxFS is an existing filesystem with a Redox-specific scheme adapter and a generic async block-device abstraction. Integrate the existing 0.9.1 build after the ARMv7 kernel exposes a stable storage scheme; do not rewrite the filesystem or bump its crate version merely for ARMv7.
 
 `ARMv7 boot handoff → Redox kernel/userspace ABI → DT/device discovery → storage transport/driver → block scheme → RedoxFS mount process → root filesystem`
 
