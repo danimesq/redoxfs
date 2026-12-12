@@ -4,6 +4,8 @@ This is the default filesystem of Redox OS inspired by [ZFS](https://docs.freebs
 
 (It's a replacement for [TFS](https://gitlab.redox-os.org/redox-os/tfs))
 
+**Architecture planning:** see [docs/armv7-port-plan.md](docs/armv7-port-plan.md) for the staged plan to validate the no_std core, ARMv7 Redox userspace tools, async disk adapters, dependencies, and persistent filesystem behavior.
+
 Current features:
 
 - Compatible with Redox and Linux (FUSE)
